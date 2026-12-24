@@ -77,10 +77,10 @@ def hero_mobile(theme):
 
 
 def card(theme, title, tag, lines, scene, alt):
-    c = Canvas(600, 500, theme, alt)
+    c = Canvas(600, 560, theme, alt)
     base_css(c)
     t = c.t
-    c.add(f'<rect x="1.5" y="1.5" width="597" height="497" rx="26" fill="{t["card"]}" stroke="{t["card_edge"]}" stroke-width="2"/>')
+    c.add(f'<rect x="1.5" y="1.5" width="597" height="557" rx="26" fill="{t["card"]}" stroke="{t["card_edge"]}" stroke-width="2"/>')
     c.label(34, 68, title, 40, "display", track=-.5)
     c.label(34, 106, tag, 20, "monob", t["accent"])
     for i, line in enumerate(lines):
@@ -92,7 +92,7 @@ def card(theme, title, tag, lines, scene, alt):
 
 
 def stage(c, size, s, cy, draw):
-    iso = Iso(c, 300, cy, s)
+    iso = Iso(c, 300, cy + 2, s * 1.15)
     return ('<g class="float">' + island(iso, c, size, depth=26, rocks=False) + draw(iso) + "</g>")
 
 
