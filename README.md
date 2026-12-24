@@ -42,7 +42,7 @@
 <h3 align="center">A year of commits, as a city by the sea</h3>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/_preview-skyline-dark.svg"><img src="assets/_preview-skyline-light.svg" width="100%" alt="My GitHub contributions of the last year drawn as an isometric city"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MertSoylu/MertSoylu/output/skyline-dark.svg"><img src="https://raw.githubusercontent.com/MertSoylu/MertSoylu/output/skyline-light.svg" width="100%" alt="My GitHub contributions of the last year drawn as an isometric city"></picture>
 </p>
 
 <details>
