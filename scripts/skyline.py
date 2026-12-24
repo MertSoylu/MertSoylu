@@ -40,14 +40,16 @@ def draw(weeks, theme):
     total, best = sum(counts), max(counts, default=0)
     active = len(counts)
     ordered = sorted(counts)
+    # one very busy day must not flatten every other block
+    cap = max(ordered[int(len(ordered) * .9)], 1) if ordered else 1
     cuts = [ordered[int(len(ordered) * q)] for q in (.25, .5, .75)] if ordered else [1, 2, 3]
 
     cell, gap = 20.0, 3.5
     cols = len(weeks)
     c = Canvas(1200, 780, theme, f"{total} GitHub contributions in the last year, drawn as an isometric city.")
     t = c.t
-    c.css.append("@keyframes rise{0%{transform:scaleY(.04)}12%,94%{transform:scaleY(1)}100%{transform:scaleY(.04)}}"
-                 ".rise{transform-box:fill-box;transform-origin:center bottom;animation:rise 16s cubic-bezier(.2,.8,.3,1) infinite both}"
+    c.css.append("@keyframes rise{from{transform:scaleY(.35)}to{transform:scaleY(1)}}"
+                 ".rise{transform-box:fill-box;transform-origin:center bottom;animation:rise 1.4s cubic-bezier(.2,.8,.3,1) both}"
                  "@keyframes tide{to{stroke-dashoffset:-200}}.tide{animation:tide 16s linear infinite}")
     wx, dy = cols * cell, 7 * cell
     iso = Iso(c, 0, 0)
@@ -67,7 +69,7 @@ def draw(weeks, theme):
     cells = [(w, d, v) for w, week in enumerate(weeks) for d, v in enumerate(week) if v is not None]
     for w, d, v in sorted(cells, key=lambda q: (q[0] + q[1], q[0])):
         level = 0 if not v else 1 + sum(v > q for q in cuts)
-        h = 3 if not v else 10 + (v / best) ** 0.55 * 96
+        h = 3 if not v else 18 + min(v / cap, 1) ** 0.6 * 78 + max(v - cap, 0) / max(best - cap, 1) * 40
         box = iso.box(w * cell, d * cell, 0, cell - gap, cell - gap, h, t["levels"][level], *shade[level])
         if v:
             box = f'<g class="rise" style="animation-delay:{w * .035 + d * .02:.2f}s">{box}</g>'
