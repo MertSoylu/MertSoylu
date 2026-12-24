@@ -44,7 +44,7 @@ def draw(weeks, theme):
 
     cell, gap = 20.0, 3.5
     cols = len(weeks)
-    c = Canvas(1200, 710, theme, f"{total} GitHub contributions in the last year, drawn as an isometric city.")
+    c = Canvas(1200, 780, theme, f"{total} GitHub contributions in the last year, drawn as an isometric city.")
     t = c.t
     c.css.append("@keyframes rise{0%{transform:scaleY(.04)}12%,94%{transform:scaleY(1)}100%{transform:scaleY(.04)}}"
                  ".rise{transform-box:fill-box;transform-origin:center bottom;animation:rise 16s cubic-bezier(.2,.8,.3,1) infinite both}"
@@ -52,12 +52,12 @@ def draw(weeks, theme):
     wx, dy = cols * cell, 7 * cell
     iso = Iso(c, 0, 0)
     # fit the strip to the canvas
-    iso.ox = 40 + dy * 0.866
-    iso.oy = 120
+    iso.ox = (1200 - (wx + dy) * 0.866) / 2 + dy * 0.866
+    iso.oy = 110
     pad = 8
     for i in range(2):
-        g = 30 + i * 30
-        pts = iso.pts([(-g, -g, -46), (wx + g, -g, -46), (wx + g, dy + g, -46), (-g, dy + g, -46)])
+        g = 22 + i * 22
+        pts = iso.pts([(-g, -g, -30), (wx + g, -g, -30), (wx + g, dy + g, -30), (-g, dy + g, -30)])
         c.add(f'<polygon class="tide" points="{pts}" fill="none" stroke="{t["water"]}" stroke-width="2.4" '
               f'stroke-linecap="round" stroke-dasharray="{26 - i * 8} 40 8 32" opacity="{.6 - i * .2:.1f}"/>')
     c.add(iso.box(-pad, -pad, -30, wx + pad * 2 - gap, dy + pad * 2 - gap, 30, t["top"], t["left"], t["right"]))
@@ -76,9 +76,9 @@ def draw(weeks, theme):
     # numbers live in the two empty corners of the diagonal strip
     c.label(1188, 112, f"{total:,}", 120, "display", anchor="end", track=-2)
     c.label(1188, 160, "contributions in the last year", 30, "medium", t["sub"], "end")
-    c.label(12, 596, f"{active} active days", 40, "display", t["accent"])
-    c.label(12, 640, f"busiest day: {best} contributions", 30, "medium", t["sub"])
-    c.label(12, 690, "redrawn every day", 22, "mono", t["muted"])
+    c.label(12, 636, f"{active} active days", 40, "display", t["accent"])
+    c.label(12, 682, f"busiest day: {best} contributions", 30, "medium", t["sub"])
+    c.label(12, 730, "redrawn every day", 22, "mono", t["muted"])
     return c.render()
 
 
