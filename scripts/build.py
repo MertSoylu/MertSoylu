@@ -18,7 +18,7 @@ def world(c, cx, cy, s):
     """The island that holds one object per project. (cx, cy) is its back corner."""
     size = 440
     iso = Iso(c, cx, cy, s)
-    parts = [waves(iso, c, size, z=-112, rings=3, gap=30), '<g class="float">', island(iso, c, size)]
+    parts = [waves(iso, c, size, z=-58, rings=2, gap=24), '<g class="float">', island(iso, c, size, rocks=False)]
     # painted back to front
     parts.append(clock_tower(iso, c, 22, 22))
     parts.append(tree(iso, c, 108, 26, 50, 0))
@@ -47,7 +47,7 @@ def chip(c, x, y, text, size=21):
 
 
 def hero(theme):
-    c = Canvas(1200, 680, theme, "Mert Soylu, developer in İzmir looking for a one-month internship. "
+    c = Canvas(1200, 690, theme, "Mert Soylu, developer in İzmir looking for a one-month internship. "
                                  "An isometric island built from his projects.")
     base_css(c)
     c.label(14, 118, "~/mertsoylu", 22, "monob", c.t["accent"])
@@ -58,8 +58,8 @@ def hero(theme):
     for i, line in enumerate(INTRO):
         c.label(14, 416 + i * 36, line, 23, "medium", c.t["sub"])
     chip(c, 14, 522, "Looking for a 1-month internship")
-    c.add(world(c, 818, 208, 0.93))
-    c.add(ferry(c, "M470 622 Q640 668 790 664", 26))
+    c.add(world(c, 824, 214, 0.85))
+    c.add(ferry(c, "M410 604 Q560 668 720 668", 26))
     return c.render()
 
 
